@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airdrop Tracker Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">&#9900;</span>
+                    <span class="logo-text">Airdrop<span class="accent">Tracker</span></span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-tab="dashboard">
+                    <span class="nav-icon">&#9635;</span> Dashboard
+                </li>
+                <li data-tab="airdrops">
+                    <span class="nav-icon">&#9733;</span> Airdrops
+                </li>
+                <li data-tab="tasks">
+                    <span class="nav-icon">&#9745;</span> Daily Tasks
+                </li>
+                <li data-tab="wallets">
+                    <span class="nav-icon">&#9881;</span> Wallets
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar">IN</div>
+                    <div class="user-details">
+                        <span class="user-name">idrisneji1</span>
+                        <span class="user-status">Pro Tracker</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1 id="page-title">Dashboard</h1>
+                    <p id="page-subtitle">Track your airdrops and daily tasks</p>
+                </div>
+                <div class="top-actions">
+                    <div class="search-box">
+                        <span class="search-icon">&#128269;</span>
+                        <input type="text" id="searchInput" placeholder="Search airdrops...">
+                    </div>
+                    <button class="btn btn-primary" id="addAirdropBtn">+ Add Airdrop</button>
+                </div>
+            </header>
+
+            <div class="content-area" id="contentArea">
+                <div class="tab-content active" id="tab-dashboard">
+                    <div class="stats-grid">
+                        <div class="stat-card gradient-1">
+                            <div class="stat-icon">&#9881;</div>
+                            <div class="stat-info">
+                                <span class="stat-label">Total Wallets</span>
+                                <span class="stat-value" id="stat-wallets">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card gradient-2">
+                            <div class="stat-icon">&#9654;</div>
+                            <div class="stat-info">
+                                <span class="stat-label">Active Airdrops</span>
+                                <span class="stat-value" id="stat-active">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card gradient-3">
+                            <div class="stat-icon">&#9745;</div>
+                            <div class="stat-info">
+                                <span class="stat-label">Tasks Completed Today</span>
+                                <span class="stat-value" id="stat-tasks">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card gradient-4">
+                            <div class="stat-icon">&#128176;</div>
+                            <div class="stat-info">
+                                <span class="stat-label">Claimed Airdrops</span>
+                                <span class="stat-value" id="stat-claimed">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card recent-activity">
+                            <div class="card-header">
+                                <h2>Recent Airdrops</h2>
+                                <span class="badge" id="recent-count">0</span>
+                            </div>
+                            <div class="activity-list" id="recent-activity">
+                            </div>
+                        </div>
+                        <div class="card quick-tasks">
+                            <div class="card-header">
+                                <h2>Today's Tasks</h2>
+                                <span class="badge" id="task-progress">0/0</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" id="task-progress-bar" style="width: 0%"></div>
+                            </div>
+                            <div id="dashboard-tasks"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-airdrops">
+                    <div class="card table-card">
+                        <div class="card-header">
+                            <h2>All Airdrops</h2>
+                            <div class="filter-group">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="Active">Active</button>
+                                <button class="filter-btn" data-filter="Pending">Pending</button>
+                                <button class="filter-btn" data-filter="Claimed">Claimed</button>
+                            </div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="airdrop-table">
+                                <thead>
+                                    <tr>
+                                        <th>Airdrop</th>
+                                        <th>Network</th>
+                                        <th>Wallets</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="airdrop-table-body">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-tasks">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Daily Tasks</h2>
+                            <button class="btn btn-primary" id="addTaskBtn">+ Add Task</button>
+                        </div>
+                        <div class="task-list" id="task-list"></div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-wallets">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Wallet Management</h2>
+                            <button class="btn btn-primary" id="addWalletBtn">+ Add Wallet</button>
+                        </div>
+                        <div class="wallet-grid" id="wallet-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="airdropModal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Airdrop</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Airdrop Name</label>
+                    <input type="text" id="airdropName" placeholder="e.g. LayerZero, zkSync...">
+                </div>
+                <div class="form-group">
+                    <label>Network</label>
+                    <select id="airdropNetwork">
+                        <option value="Ethereum">Ethereum</option>
+                        <option value="Solana">Solana</option>
+                        <option value="Arbitrum">Arbitrum</option>
+                        <option value="Optimism">Optimism</option>
+                        <option value="Base">Base</option>
+                        <option value="Polygon">Polygon</option>
+                        <option value="Aptos">Aptos</option>
+                        <option value="Sui">Sui</option>
+                        <option value="Cosmos">Cosmos</option>
+                        <option value="Starknet">Starknet</option>
+                        <option value="Scroll">Scroll</option>
+                        <option value="Linea">Linea</option>
+                        <option value="ZkSync">ZkSync</option>
+                        <option value="Multi-Chain">Multi-Chain</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Wallets Count</label>
+                    <input type="number" id="airdropWallets" min="1" value="1">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="airdropStatus">
+                        <option value="Active">Active</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Claimed">Claimed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Notes (optional)</label>
+                    <textarea id="airdropNotes" rows="3" placeholder="Any additional notes..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+                <button class="btn btn-primary" id="modalSave">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
